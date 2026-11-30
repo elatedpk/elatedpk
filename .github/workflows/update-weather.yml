@@ -1,0 +1,45 @@
+name: Update weather banner
+
+# Regenerates ONLY the weather scene inside banner.svg (window + label)
+# every 3 hours using live Open-Meteo data for Hosur, Tamil Nadu, India.
+on:
+  schedule:
+    - cron: '17 */3 * * *'   # at :17 past every 3rd hour (avoids top-of-hour load)
+  workflow_dispatch:         # manual trigger from the Actions tab
+
+permissions:
+  contents: write
+
+concurrency:
+  group: weather-banner
+  cancel-in-progress: true
+
+jobs:
+  update-weather:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Regenerate weather scene
+        run: >
+          python3 scripts/update_weather.py
+          --input banner.svg
+          --cache .weather-cache.json
+
+      - name: Commit and push if anything changed
+        run: |
+          if [ -n "$(git status --porcelain -- banner.svg .weather-cache.json)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add banner.svg .weather-cache.json
+            git commit -m "chore: refresh window weather [skip ci]"
+            git push
+          else
+            echo "Weather scene already up to date."
+          fi

@@ -1,11 +1,12 @@
-<h1>Hi there! 👋🏻</h1>
+<!--
+  Profile README: hero banner only for now.
 
-I'm <b>Praveen</b>, currently a student in Coimbatore. I'm pursuing Artificial Intelligence and Data Science.I currently focus on DSA and Machine Learning.
+  Remaining README sections (name card, about, skills, projects,
+  stats, contact) come later.
 
-I'm fascinated by the solutions that people come across for the real-world problems and hope to contribute such practical solutions myself.
+  Live weather: .github/workflows/update-weather.yml runs
+  scripts/update_weather.py every 3 hours and rewrites only the block
+  between the WEATHER:START / WEATHER:END markers in banner.svg.
+-->
 
-Outside of work, I'm interested in following the developments of science. I love art, play video games and watch films and listen to good music.
-
-<b>Let's Connect!</b>
-
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://linkedin.com/in/elatedpk)            [![Email](https://img.shields.io/badge/Email-EA4335?style=for-the-badge&logo=gmail&logoColor=white)](mailto:praveenkumar42008@gmail.com)
+![Pixel-art bedroom in a macOS window with a terminal reading "to live and let live!" and a window showing the live weather in Hosur, Tamil Nadu](banner.svg)
