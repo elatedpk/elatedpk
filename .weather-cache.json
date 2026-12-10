@@ -1,6 +1,6 @@
 {
-  "temperature": 16.4,
-  "code": 45,
-  "is_day": 0,
-  "observed": "2026-12-10T02:30"
+  "temperature": 26.6,
+  "code": 0,
+  "is_day": 1,
+  "observed": "2026-12-10T15:00"
 }
