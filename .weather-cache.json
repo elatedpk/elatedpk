@@ -1,6 +1,6 @@
 {
-  "temperature": 17.0,
-  "code": 1,
-  "is_day": 0,
-  "observed": "2027-01-01T05:00"
+  "temperature": 26.2,
+  "code": 2,
+  "is_day": 1,
+  "observed": "2027-01-01T12:15"
 }
